@@ -14,6 +14,7 @@ import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
 import edu.iesam.marvelapp.core.time.LocalAppTime
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
+import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.GetSuperHeroesUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewModel
@@ -29,7 +30,8 @@ class MainActivity : AppCompatActivity() {
                         this,
                         GsonJsonSerializer.create(),
                         AppCacheTTL(this, LocalAppTime())
-                    )
+                    ),
+                    SuperHeroApiRemoteDataSource()
                 )
             )
         )
