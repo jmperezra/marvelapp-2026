@@ -14,7 +14,7 @@ class SuperHeroDataRepository(
 ) :
     SuperHeroRepository {
 
-    override suspend fun getAll(): List<SuperHero> {
+    override suspend fun getAll(): Result<List<SuperHero>> {
         return apiRemoteDataSource.getSuperHeroes()
     }
 }
