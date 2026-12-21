@@ -1,17 +1,20 @@
 package edu.iesam.marvelapp.features.superheroes.data.local.xml
 
 import android.content.Context
+import android.content.SharedPreferences
+import dagger.hilt.android.qualifiers.ApplicationContext
 import edu.iesam.marvelapp.R
 import edu.iesam.marvelapp.core.cache.AppCache
 import edu.iesam.marvelapp.core.serialization.JsonSerializer
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
+import javax.inject.Inject
 
 /**
  * Conector para gestionar datos en un fichero XML a través de SharedPreferences.
  *
  */
-class SuperHeroXmlLocalDataSource(
-    private val context: Context,
+class SuperHeroXmlLocalDataSource @Inject constructor(
+    private val sharedPref: SharedPreferences,
     private val serializer: JsonSerializer<List<SuperHero>>,
     private val appCache: AppCache
 ) {
@@ -19,10 +22,6 @@ class SuperHeroXmlLocalDataSource(
     private val keySuperHero: String = "superhero"
     private val ttl: Long = 5 * 60 * 1000
 
-    //-- Me creo la fuente de datos xml: SharedPreferences.
-    val sharedPref = context.getSharedPreferences(
-        context.getString(R.string.local_source_superhero), Context.MODE_PRIVATE
-    )
 
     /**
      * Método para guardar un listado de SuperHero.
