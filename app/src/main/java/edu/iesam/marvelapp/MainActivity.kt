@@ -9,34 +9,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import edu.iesam.marvelapp.core.cache.AppCacheTTL
+import dagger.hilt.android.AndroidEntryPoint
 import edu.iesam.marvelapp.core.domain.ErrorApp
-import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
-import edu.iesam.marvelapp.core.time.LocalAppTime
-import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
-import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
-import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
-import edu.iesam.marvelapp.features.superheroes.domain.GetSuperHeroesUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewModel
 import edu.iesam.marvelapp.features.superheroes.presentation.adapter.SuperHeroAdapter
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
-    private val viewModel: SuperHeroListViewModel by viewModels {
-        SuperHeroListViewModel.factory(
-            GetSuperHeroesUseCase(
-                SuperHeroDataRepository(
-                    SuperHeroXmlLocalDataSource(
-                        this,
-                        GsonJsonSerializer.create(),
-                        AppCacheTTL(this, LocalAppTime())
-                    ),
-                    SuperHeroApiRemoteDataSource()
-                )
-            )
-        )
-    }
+    private val viewModel: SuperHeroListViewModel by viewModels()
 
     private val adapterSuperHero = SuperHeroAdapter()
     private lateinit var rvSuperHeroes: RecyclerView
