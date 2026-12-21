@@ -6,5 +6,7 @@ import dagger.hilt.android.HiltAndroidApp
 @HiltAndroidApp
 class MarvelApp : Application() {
 
-
+    override fun onCreate() {
+        super.onCreate()
+    }
 }
